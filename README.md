@@ -8,18 +8,26 @@ Live application: https://legalease-sand.vercel.app
 
 Production API: https://legalease-api.vercel.app
 
+## Application preview
+
+![LegalEase homepage](https://raw.githubusercontent.com/MesbahGhalib/MesbahGhalib/main/assets/project-screenshots/legalease.png)
+
 ## Stack
 
 React, Vite, React Router, Tailwind CSS, TanStack Query, Axios, Framer Motion, Recharts, and Playwright/Vitest for verification.
 
+## A problem I solved
+
+Visitors who consented to analytics after a page loaded could stay on that screen without triggering its page view. I added a readiness event so the mounted layout can report the current path after consent. [Read the change and browser check](https://github.com/MesbahGhalib/legalease-client/commit/59200e9808697213c2c48d1f5b16f290867d557a).
+
 ## Local setup
+
+Copy `.env.example` to `.env` and provide only public client values.
 
 ```bash
 npm install
 npm run dev
 ```
-
-Copy `.env.example` to `.env` and provide only public client values.
 
 ```bash
 npm test
@@ -55,3 +63,7 @@ Never expose server secrets, Stripe secrets, MongoDB credentials, imgBB API keys
 ## Intentional scope boundaries
 
 LegalEase does not implement Stripe Connect payouts, refunds UI, subscriptions, ratings, or lawyer bank transfers.
+
+## What I would improve
+
+I would test the callback flow against an isolated database and cover the case where a save succeeds but the network drops before confirmation. Retrying should never create a second request.
